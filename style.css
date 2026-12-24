@@ -1,0 +1,57 @@
+/* 三種配色：亮色 light、深色 dark、閱讀器 eink（電子紙：純黑白、無陰影、粗線） */
+:root,[data-theme=light]{--bg:#f3f1ea;--ink:#1d2420;--muted:#5f6b63;--card:#fff;--hdr:#1d3b2a;--hdr-ink:#fff;--nav-ink:#cfe0d4;--nav-border:#4d6b58;--btn:#fff;--border:#9fb3a5;--acc:#1f7a4d;--acc-ink:#fff;--ok:#1f7a4d;--bad:#c0392b;--shadow:0 1px 4px #0002;--bw:1px}
+[data-theme=dark]{--bg:#121614;--ink:#e3e8e4;--muted:#9aa89f;--card:#1c221f;--hdr:#0b0f0d;--hdr-ink:#e3e8e4;--nav-ink:#9aa89f;--nav-border:#3a4840;--btn:#252d29;--border:#3a4840;--acc:#3fae74;--acc-ink:#0b0f0d;--ok:#5cc48a;--bad:#ff6b5b;--shadow:0 1px 4px #0008;--bw:1px}
+[data-theme=eink]{--bg:#fff;--ink:#000;--muted:#000;--card:#fff;--hdr:#fff;--hdr-ink:#000;--nav-ink:#000;--nav-border:#000;--btn:#fff;--border:#000;--acc:#000;--acc-ink:#fff;--ok:#000;--bad:#000;--shadow:none;--bw:2px}
+*{box-sizing:border-box}
+html,body,button,select,canvas{touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--hdr);color:var(--hdr-ink);padding:10px 12px 6px;position:sticky;top:0;z-index:2;padding-top:max(10px,env(safe-area-inset-top))}
+[data-theme=eink] header{border-bottom:2px solid #000}
+h1{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:6px}
+h1 .sp{flex:1}
+h1 button{padding:2px 10px;font-size:14px}
+nav{display:flex;gap:6px}
+nav button{flex:1;background:transparent;color:var(--nav-ink);border:var(--bw) solid var(--nav-border);border-radius:8px;padding:6px 2px}
+nav button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+main{max-width:640px;margin:0 auto;padding:12px}
+.tab{display:none}.tab.on{display:block}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+button,select{font:inherit;padding:8px 12px;border-radius:8px;border:var(--bw) solid var(--border);background:var(--btn);color:var(--ink)}
+button.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button:disabled{opacity:.45}
+.board{width:100%;aspect-ratio:1;display:block;border-radius:6px;box-shadow:var(--shadow);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+[data-theme=eink] .board{border-radius:0}
+.board.mini{max-width:220px;margin:6px 0}
+.prompt{font-weight:600;margin:6px 0}
+.msg{min-height:1.6em;margin:6px 0}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+[data-theme=eink] .msg.ok,[data-theme=eink] .msg.bad{font-weight:700}
+.card{background:var(--card);border-radius:10px;padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
+[data-theme=eink] .card{border:2px solid #000;border-radius:4px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:6px 0}
+.lesson-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:8px 0;padding:12px 14px}
+.lesson-item .n{font-weight:700;min-width:1.6em}
+.lesson-item .done{margin-left:auto;color:var(--ok)}
+.stat{display:flex;gap:10px;justify-content:space-between;font-size:15px;margin:6px 0}
+.stat .side{flex:1;padding:6px 10px;border-radius:8px;border:var(--bw) solid var(--border);background:var(--card)}
+.stat .side.turn{outline:3px solid var(--acc);outline-offset:-1px}
+.stat b{font-size:17px}
+.coach{border-left:4px solid var(--acc);padding:6px 10px;margin:6px 0;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.coach.bad{border-color:var(--bad)}
+[data-theme=eink] .coach{border:2px solid #000;border-left-width:6px}
+[data-theme=eink] .coach.bad{border-style:dashed;border-left-style:solid}
+.terms{display:grid;grid-template-columns:1fr;gap:4px}
+.term{display:flex;gap:12px;align-items:flex-start}
+.term canvas{width:120px;flex:none}
+.term h3 small{font-weight:400;margin-left:6px}
+small{color:var(--muted)}
+.c-ok{color:var(--ok)}.c-bad{color:var(--bad)}.c-muted{color:var(--muted)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.themes button{padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.themes button.on{outline:3px solid var(--acc);outline-offset:1px;font-weight:700}
+.swatch{width:44px;height:44px;border-radius:6px;border:1px solid #0004;display:block}
+.seq{font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-word}
+.seq span.cur{background:var(--acc);color:var(--acc-ink);border-radius:4px;padding:0 3px}
+[data-theme=eink] .seq span.cur{text-decoration:underline;text-decoration-thickness:3px}
+label{display:inline-flex;align-items:center;gap:4px}

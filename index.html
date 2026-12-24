@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>黑白棋特訓</title>
+<meta name="description" content="黑白棋（奧賽羅）策略課程、練習題、AI 對戰與教練">
+<meta name="theme-color" content="#1d3b2a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <h1>黑白棋特訓<span class="sp"></span><button id="sndBtn" aria-label="音效開關">🔊</button><button data-tab="settings" id="setBtn" aria-label="設定">⚙ 設定</button></h1>
+  <nav>
+    <button data-tab="lessons" class="on">課程</button>
+    <button data-tab="puzzle">練習題</button>
+    <button data-tab="ai">AI 對戰</button>
+    <button data-tab="terms">名詞</button>
+  </nav>
+</header>
+
+<main>
+  <section id="lessons" class="tab on">
+    <div id="lessonList"></div>
+    <div id="lessonView" hidden></div>
+  </section>
+
+  <section id="puzzle" class="tab">
+    <div class="bar">
+      <select id="pzFilter">
+        <option value="all">全部主題</option>
+        <option value="corner">取角</option>
+        <option value="avoidx">避開 X／C 位</option>
+        <option value="quiet">安靜手</option>
+        <option value="mobility">行動力</option>
+        <option value="edge">邊</option>
+        <option value="parity">奇偶</option>
+        <option value="endgame">終盤精算</option>
+      </select>
+      <span id="pzScore" class="c-muted"></span>
+    </div>
+    <p id="pzPrompt" class="prompt"></p>
+    <canvas id="pzBoard" class="board"></canvas>
+    <p id="pzMsg" class="msg"></p>
+    <div class="bar">
+      <button id="pzHint">提示</button>
+      <button id="pzShow">看答案</button>
+      <button id="pzNext" class="primary">下一題</button>
+    </div>
+  </section>
+
+  <section id="ai" class="tab">
+    <div class="bar">
+      <select id="aiColor"><option value="1">我執黑（先手）</option><option value="2">我執白</option></select>
+      <select id="aiLevel">
+        <option value="1">入門</option><option value="2">初級</option><option value="3" selected>中級</option><option value="4">高級</option><option value="5">大師</option>
+      </select>
+      <label><input type="checkbox" id="aiCoach" checked> 教練</label>
+    </div>
+    <div id="aiStat" class="stat"></div>
+    <canvas id="aiBoard" class="board"></canvas>
+    <p id="aiMsg" class="msg"></p>
+    <div class="bar">
+      <button id="aiUndo">悔棋</button>
+      <button id="aiHint">提示</button>
+      <button id="aiNew" class="primary">新局</button>
+      <span id="aiRecord" class="c-muted"></span>
+    </div>
+    <div id="coachLog"></div>
+  </section>
+
+  <section id="terms" class="tab"></section>
+  <section id="settings" class="tab"></section>
+</main>
+
+<script src="engine.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="puzzles.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
